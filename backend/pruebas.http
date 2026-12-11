@@ -1,0 +1,37 @@
+@api = http://localhost:3000/api
+
+### Salud
+GET {{api}}/salud
+
+### Listar (filtros: categoria, disponible, q)
+GET {{api}}/herramientas?categoria=datos&q=csv
+
+### Obtener una
+GET {{api}}/herramientas/csv
+
+### Crear (201)
+POST {{api}}/herramientas
+Content-Type: application/json
+
+{"titulo":"Hoja XML","ext":".xml","categoria":"datos","descripcion":"Anonimiza archivos XML de ejemplo."}
+
+### Crear inválida (400)
+POST {{api}}/herramientas
+Content-Type: application/json
+
+{"titulo":"ab","categoria":"otra"}
+
+### Modificar (200 / 400 / 404)
+PUT {{api}}/herramientas/hoja-xml
+Content-Type: application/json
+
+{"titulo":"Hoja XML v2","ext":".xml","categoria":"datos","descripcion":"Versión modificada de la herramienta.","disponible":true}
+
+### Eliminar (204 / 404)
+DELETE {{api}}/herramientas/hoja-xml
+
+### Suscripción (201 / 400 / 409)
+POST {{api}}/suscripciones
+Content-Type: application/json
+
+{"email":"ana@ejemplo.com","perfil":"abogado","acepto":true}
