@@ -75,7 +75,7 @@ const Anonimax = (() => {
     'imputada', 'denunciante', 'testigo', 'firmante', 'solicitante', 'beneficiario',
     'beneficiaria', 'contratante', 'locatario', 'locataria', 'locador', 'locadora',
     'vendedor', 'vendedora', 'comprador', 'compradora', 'empleado', 'empleada',
-    'representante', 'apoderado', 'apoderada',
+    'representante', 'apoderado', 'apoderada', 'integrante', 'integrantes',
   ];
 
   // Nombres de pila frecuentes (sirven para reconocer "Juan Carlos Pérez" aunque
@@ -98,7 +98,7 @@ const Anonimax = (() => {
     'Viviana Yamila Antonella Candela Carla Celeste Clara Delfina Emilia Esther Estela Eva Inés ' +
     'Isabel Jimena Lidia Lola Magdalena Malena Mirta Miriam Renata Ruth Sara Tamara Zoe Ailén ' +
     'Brenda Dolores Guadalupe Jazmín Mía Ofelia Catalina Ángela Beatriz Dora Griselda Hilda ' +
-    'Irma Juana Lucrecia Rita Alicia Analía Victoria'
+    'Irma Juana Lucrecia Rita Alicia Analía Victoria Joshua Omar David Alexander Samuel Jonathan Kevin Brian Christian Alex'
   ).split(' ');
 
   const sinTildes = (s) => s.normalize('NFD').replace(/\p{M}/gu, '');
