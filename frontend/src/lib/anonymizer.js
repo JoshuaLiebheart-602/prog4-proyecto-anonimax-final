@@ -48,7 +48,7 @@ const Anonimax = (() => {
   const DESPUES = '(?![\\p{L}\\d])';
 
   // Una palabra de nombre propio: "Pérez" o "PÉREZ"
-  const PAL = "(?:\\p{Lu}[\\p{Ll}'’-]+|\\p{Lu}{2,})";
+  const PAL = "(?:\\p{Lu}[\\p{Ll}'\u2019-]+|\\p{Lu}{2,}|\\p{Lu}\\.?)";
   // Conectores típicos: "María de los Ángeles", "Juan de la Cruz"
   const NEXO = '(?:de|del|la|las|los|y|van|von|da|di|dos)';
   // Nombre completo: hasta 5 palabras, o formato "APELLIDO, Nombre"
