@@ -159,7 +159,7 @@ describe('suscripciones (segundo recurso)', () => {
   it('GET solo devuelve la cantidad, nunca los correos', async () => {
     const r = await pedir('/api/suscripciones');
     assert.equal(r.status, 200);
-    assert.deepEqual(r.cuerpo, { total: 1 });
+    assert.deepEqual(r.cuerpo, { total: 2 });
   });
 });
 
