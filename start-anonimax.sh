@@ -1,13 +1,31 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/bash
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Obtener la ruta absoluta donde está este script
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-(cd "$ROOT_DIR/backend" && npm start) &
-BACK_PID=$!
+# Función para cerrar backend y frontend juntos al salir (Ctrl+C)
+limpiar() {
+    echo ""
+    echo "Deteniendo servidores..."
+    kill $PID_BACK $PID_FRONT 2>/dev/null
+    exit 0
+}
+trap limpiar SIGINT SIGTERM
 
-(cd "$ROOT_DIR/frontend" && npm run dev) &
-FRONT_PID=$!
+echo "=== 1. Preparando Backend ==="
+cd "$DIR/backend" || exit
+[ ! -d "node_modules" ] && npm install
+npm start &
+PID_BACK=$!
 
-trap 'kill $BACK_PID $FRONT_PID 2>/dev/null || true' EXIT
+echo "=== 2. Preparando Frontend ==="
+cd "$DIR/frontend" || exit
+[ ! -f ".env" ] && cp .env.example .env
+[ ! -d "node_modules" ] && npm install
+
+# Inicia Vite y abre el navegador automáticamente (--open)
+npm run dev -- --open &
+PID_FRONT=$!
+
+echo "=== Servidores activos. Presioná Ctrl+C para cerrar todo ==="
 wait
