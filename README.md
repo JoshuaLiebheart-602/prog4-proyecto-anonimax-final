@@ -1,8 +1,10 @@
-# AnonimaX — Proyecto Full Stack
+﻿# AnonimaX — Proyecto Full Stack
 
-Anonimizador de documentos (Word, PDF, CSV, JSON, XML, HTML, Markdown y texto) con interfaz en React + Vite y API REST propia en Node.js + Express con persistencia en archivos JSON. Todo el procesamiento de documentos se ejecuta en el navegador del usuario sin subir archivos al servidor.
+Anonimizador de documentos (`TXT`, `CSV`, `JSON`, `XML`, `.docx` y `.pdf`) con interfaz en **React + Vite** y API REST en **Node.js + Express** con persistencia atómica en JSON. Todo el procesamiento de documentos se ejecuta **100 % en el navegador del usuario** sin subir archivos sensibles al servidor.
 
-**Cátedra:** Programación IV · Universidad Champagnat (UCH) · Desarrollo comunitario académico.
+> **Documentación en profundidad:** Disponible en el documento completo de Google Docs (incluye evolución por etapas, enlaces y detalle técnico). Este `README.md` reúne la versión *lite* para presentación y defensa.
+
+**Cátedra:** Programación IV · Universidad Champagnat (UCH)
 
 ## Integrantes y Roles
 
@@ -12,80 +14,21 @@ Anonimizador de documentos (Word, PDF, CSV, JSON, XML, HTML, Markdown y texto) c
 | **Valentín Ortega Champagnat** | [@valentinortega1441](https://github.com/valentinortega1441) | Desarrollo frontend en React + Vite, diseño de componentes y estilos |
 | **Horacio Miron** | [@horaciomiron](https://github.com/horaciomiron) | Desarrollo backend en Node.js + Express, endpoints REST, persistencia y pruebas |
 
-## Estructura del proyecto
+## Qué hace AnonimaX (Versión Lite)
 
-    frontend/   React + Vite (interfaz de usuario y motor de anonimización local)
-    backend/    Node.js + Express (API REST, validaciones y persistencia en JSON)
-    docs/       Documentación técnica (API.md, ARQUITECTURA.md, capturas/)
+- **Motor local por capas:** Pistas estructurales en tablas/`CSV`/`JSON`/`XML`, reglas contextuales para datos de Argentina (`DNI`, `CUIT`/`CUIL`, `CBU`/`CVU`, patentes, nombres, teléfonos, domicilios y fechas), validación Luhn, filtro monetario, reconstrucción de correos partidos en PDF y etiquetas consistentes (`[NOMBRE_1]`, `[DNI_1]`). *(Sin OCR; base de código libre adaptada con transparencia).*
+- **UX, accesibilidad y privacidad:** Flujo en 3 pasos, vista comparativa segura (`<mark>` sin `innerHTML`), foco visible, `Escape`, `aria-labelledby`/`role="alert"`, `prefers-reduced-motion`, tema claro/oscuro persistido en `localStorage`, limpieza de `<canvas>`, borrado de metadatos (`docProps`/PDF) y `frontend/.env` excluido de Git.
+- **Arquitectura y API REST:** Frontend con rutas por hash y `api.js` (modo demostración de solo lectura sin backend); backend en `app.js` e `index.js` con cola secuencial y escritura atómica sobre JSON, exponiendo `/api/salud`, `/api/herramientas` y `/api/suscripciones`.
 
-## Alcance funcional
+## Ejecución rápida y multiplataforma
 
-- **6 pantallas principales:**
-  - **Inicio:** presentación del producto, estadísticas clave, flujo de uso y formulario rápido de aviso.
-  - **Herramientas:** catálogo de formatos soportados con búsqueda, filtros por categoría, favoritas y CRUD completo.
-  - **Anonimizar:** editor y cargador de archivos con selección de 10 tipos de datos personales, palabras personalizadas, 3 modos de ocultamiento y descarga del resultado.
-  - **Suscripciones:** panel de administración de interesados en novedades y perfiles profesionales con búsqueda, filtro por perfil y CRUD completo.
-  - **¿Cómo usar?:** guía paso a paso y detalle de los patrones detectados automáticamente.
-  - **Privacidad:** explicación de la arquitectura local sin subida de archivos al servidor.
-- **2 entidades con CRUD completo (Alta, Listado, Edición y Baja):** `Herramientas` y `Suscripciones`.
+- **Windows:** Ejecutar `AnonimaX-Pruebas.exe` o `./start-anonimax.ps1` desde la raíz (o levantar `backend` y `frontend` con `npm install` y `npm start` / `npm run dev` y `VITE_API_URL=http://localhost:3000/api` en `frontend/.env`).
+  - *Caso real en PC cliente sin entorno previo:* Si el proyecto está bajo OneDrive, copiarlo a una ruta local directa (`C:\AnonimaX`), instalar `OpenJS.NodeJS.LTS` con `winget`, reabrir PowerShell y habilitar scripts (`Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force` o `-ExecutionPolicy Bypass`).
+- **Linux / macOS:** Ejecutar `./start-anonimax.sh` (configurado con `LF` vía `.gitattributes` y permiso `100755`; validado en Linux por tester, sin prueba directa en Mac física).
 
-## Cómo ejecutarlo en local (dos terminales)
+## Pruebas, Auditoría y Enlaces
 
-**1. Backend (`http://localhost:3000`)**
-
-    cd backend
-    npm install
-    npm start          # o npm run dev (usa process.env.PORT si existe)
-
-**2. Frontend (`http://localhost:5173`)**
-
-    cd frontend
-    npm install
-    copy .env.example .env     # en Mac/Linux: cp .env.example .env
-    npm run dev
-
-El archivo `frontend/.env` debe contener `VITE_API_URL=http://localhost:3000/api`.
-
-## Endpoints principales de la API (`/api`)
-
-| Recurso | Método y ruta | Descripción |
-| :--- | :--- | :--- |
-| **Herramientas** | `GET /api/herramientas` | Lista herramientas (admite filtros `categoria`, `q`, `disponible`). |
-| **Herramientas** | `GET /api/herramientas/:id` | Obtiene una herramienta por su identificador. |
-| **Herramientas** | `POST /api/herramientas` | Crea una nueva herramienta validando sus campos. |
-| **Herramientas** | `PUT /api/herramientas/:id` | Modifica una herramienta existente. |
-| **Herramientas** | `DELETE /api/herramientas/:id` | Elimina una herramienta. |
-| **Suscripciones** | `GET /api/suscripciones` | Devuelve el total de personas anotadas (`{ total }`). |
-| **Suscripciones** | `GET /api/suscripciones/lista` | Lista todas las suscripciones (admite filtros `perfil` y `q`). |
-| **Suscripciones** | `GET /api/suscripciones/:id` | Obtiene una suscripción por su UUID. |
-| **Suscripciones** | `POST /api/suscripciones` | Registra una nueva suscripción (evita correos duplicados). |
-| **Suscripciones** | `PUT /api/suscripciones/:id` | Modifica los datos de una suscripción existente. |
-| **Suscripciones** | `DELETE /api/suscripciones/:id` | Elimina una suscripción. |
-
-## Pruebas automáticas
-
-    cd backend
-    npm test
-
-Ejecuta 22 pruebas automáticas sobre los endpoints (casos exitosos y manejo de errores `400`, `404`, `409` y `500`). También se incluye `backend/pruebas.http` para pruebas manuales.
-
-## Documentación y capturas
-
-- [API y endpoints](docs/API.md)
-- [Arquitectura y flujo](docs/ARQUITECTURA.md)
-- Capturas de escritorio y móvil en `docs/capturas/`
-
-## Publicación
-
-- **Backend:** Render (Root Directory `backend`, Start Command `npm start`).
-- **Frontend:** Vercel / Netlify (Root Directory `frontend`, variable de entorno `VITE_API_URL` apuntando a `<URL_BACKEND>/api`). Sin `VITE_API_URL`, la aplicación funciona en modo demostración de solo lectura.
-
-## Enlaces y Evolución por Etapas
-
-- **Repositorio final (Integración Full Stack):** [https://github.com/JoshuaLiebheart-602/prog4-proyecto-anonimax-final](https://github.com/JoshuaLiebheart-602/prog4-proyecto-anonimax-final)
-- **Prototipo UI/UX (Figma):** [https://www.figma.com/make/Wgc7l3TwJf04ijG8DCSI1z/AI-Legal-Document-Analyzer](https://www.figma.com/make/Wgc7l3TwJf04ijG8DCSI1z/AI-Legal-Document-Analyzer)
-- **Versión estática desplegada (Etapa 3):** [https://horaciomiron.github.io/anonimax/](https://horaciomiron.github.io/anonimax/)
-- **Repositorios de etapas previas:**
-  - SafeData IA (Etapa 2): [https://github.com/JoshuaLiebheart-602/safedata](https://github.com/JoshuaLiebheart-602/safedata)
-  - AnonimaX v2 (Etapa 3/4): [https://github.com/valentinortega1441/Anonimaxv2](https://github.com/valentinortega1441/Anonimaxv2)
-  - Backend API REST (Etapa 5): [https://github.com/horaciomiron/anonimax-fullstack](https://github.com/horaciomiron/anonimax-fullstack)
+- **Backend:** **22/22 pruebas aprobadas** (`npm test` con `DATA_DIR` temporal).
+- **DevTools (Lighthouse):** **100** Accesibilidad, **100** SEO, **91–94** Rendimiento y **81** Buenas Prácticas *(advertencias menores de entorno local `http://localhost` o librerías de terceros, no errores funcionales)*.
+- **Repositorio principal:** [https://github.com/JoshuaLiebheart-602/prog4-proyecto-anonimax-final](https://github.com/JoshuaLiebheart-602/prog4-proyecto-anonimax-final)
+- **Documentación extendida:** Ver Google Docs completo.
